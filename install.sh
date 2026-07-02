@@ -113,10 +113,17 @@ echo ""
 build_from_source() {
   echo "  Checking for Swift compiler..."
   if ! command -v swiftc &>/dev/null; then
-    echo -e "${YLW}  Swift compiler not found. Installing Xcode Command Line Tools...${NC}"
-    echo "  (A dialog will appear — click Install, then re-run this script)"
+    echo -e "${YLW}  Swift compiler not found. Launching Xcode Command Line Tools installer...${NC}"
+    echo "  (Please click 'Install' on the macOS dialog that appears)"
     xcode-select --install
-    exit 1
+    
+    echo -n "  Waiting for installation to complete (press Ctrl+C to cancel)"
+    while ! command -v swiftc &>/dev/null; do
+      echo -n "."
+      sleep 5
+    done
+    echo ""
+    echo -e "${GRN}  ✓ Xcode Command Line Tools installed!${NC}"
   fi
 
   TMP=$(mktemp -d)
